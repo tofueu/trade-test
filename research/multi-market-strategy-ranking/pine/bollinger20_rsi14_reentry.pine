@@ -1,4 +1,5 @@
 //@version=6
+// 2026-12-03 risk reference: USDJPY=X 1d; legacy title is not a chart lock.
 // Independent chart-following port: Bollinger20+RSI14_reentry.
 // Python family: fixed; source commit 10ccc96d2246412fd32fbaee7cc6b745b42a0091.
 // Reference ONLY: USDJPY=X 1d, exit Legacy fixed TP (rank evidence unavailable).
@@ -16,13 +17,13 @@ startTime = input.time(timestamp("2021-10-10T00:00:00+00:00"), "Trade start UTC 
 // BEGIN USER RISK CHECKBOXES: only position sizing; signals and exits unchanged.
 // Fixed INITIAL-capital risk, not current-equity compounding. None checked = 1%.
 // Check exactly ONE mode. Kelly reference is chart-specific and user-adjustable.
-// Kelly reference NOT verified for this Pine configuration; verify or enter a valid estimate.
+// Kelly IS reference rebuilt 2026-12-03 for USDJPY=X 1d; not automatically re-estimated.
 rmUseCustom = input.bool(false, "使用自訂單筆虧損％", inline="custom", group="倉位風險")
 rmCustomPct = input.float(1.0, "虧損％", minval=0.000001, maxval=100.0, step=0.1, inline="custom", group="倉位風險")
 rmUseFullKelly = input.bool(false, "全 Kelly（凱利）", inline="kelly", group="倉位風險")
 rmUseHalfKelly = input.bool(false, "半 Kelly", inline="kelly", group="倉位風險")
 rmUseQuarterKelly = input.bool(false, "1/4 Kelly", inline="kelly", group="倉位風險")
-rmFullKellyPct = input.float(0, "全 Kelly 基準風險％（可調；更換商品週期須重核）", minval=0.0, maxval=100.0, step=0.000001, group="倉位風險")
+rmFullKellyPct = input.float(1.26022209899817, "全 Kelly 基準風險％（可調；更換商品週期須重核）", minval=0.0, maxval=100.0, step=0.000001, group="倉位風險")
 rmSelectedCount = (rmUseCustom ? 1 : 0) + (rmUseFullKelly ? 1 : 0) + (rmUseHalfKelly ? 1 : 0) + (rmUseQuarterKelly ? 1 : 0)
 if rmSelectedCount > 1
     runtime.error("倉位風險只能勾選一種：自訂％、全 Kelly、半 Kelly、1/4 Kelly；全部不勾＝1%。")
@@ -198,7 +199,8 @@ if barstate.isconfirmed and canTrade
                 shortStop := math.min(shortStop, bestShort + trailATR * atr)
             strategy.exit("Short SLTP", from_entry="Short", stop=shortStop, limit=shortTake)
     distance = atrMult * atr
-    quantity = riskCash / (distance * syminfo.pointvalue)
+    // Convert account-currency risk before dividing by quote-currency stop loss.
+    quantity = strategy.convert_to_symbol(riskCash) / (distance * syminfo.pointvalue)
     stopTicks = int(math.max(1, math.round(distance / syminfo.mintick)))
     tpTicks = tpR > 0 ? int(math.max(1, math.round(tpR * distance / syminfo.mintick))) : na
     if willLong
