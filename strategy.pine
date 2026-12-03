@@ -11,7 +11,24 @@ strategy("Supertrend + EMA200 | Python-aligned", overlay=true,
 
 startTime = input.time(timestamp("10 Oct 2021 00:00 +0000"), "Test start (UTC)")
 warmTime  = timestamp("01 Jul 2021 00:00 +0000")
-riskPct   = input.float(11.7685413, "Fixed initial-equity risk % (half Kelly, rank 40)", step=0.0001) / 100.0
+// BEGIN USER RISK CHECKBOXES: only position sizing; signals and exits unchanged.
+// Fixed INITIAL-capital risk, not current-equity compounding. None checked = 1%.
+// Check exactly ONE mode. Kelly reference is chart-specific and user-adjustable.
+// Kelly reference NOT verified for this Pine configuration; verify or enter a valid estimate.
+rmUseCustom = input.bool(false, "使用自訂單筆虧損％", inline="custom", group="倉位風險")
+rmCustomPct = input.float(1.0, "虧損％", minval=0.000001, maxval=100.0, step=0.1, inline="custom", group="倉位風險")
+rmUseFullKelly = input.bool(false, "全 Kelly（凱利）", inline="kelly", group="倉位風險")
+rmUseHalfKelly = input.bool(false, "半 Kelly", inline="kelly", group="倉位風險")
+rmUseQuarterKelly = input.bool(false, "1/4 Kelly", inline="kelly", group="倉位風險")
+rmFullKellyPct = input.float(23.5370826, "全 Kelly 基準風險％（可調；更換商品週期須重核）", minval=0.0, maxval=100.0, step=0.000001, group="倉位風險")
+rmSelectedCount = (rmUseCustom ? 1 : 0) + (rmUseFullKelly ? 1 : 0) + (rmUseHalfKelly ? 1 : 0) + (rmUseQuarterKelly ? 1 : 0)
+if rmSelectedCount > 1
+    runtime.error("倉位風險只能勾選一種：自訂％、全 Kelly、半 Kelly、1/4 Kelly；全部不勾＝1%。")
+if (rmUseFullKelly or rmUseHalfKelly or rmUseQuarterKelly) and rmFullKellyPct <= 0
+    runtime.error("尚無有效 Kelly 基準；請填入已核對的全 Kelly 風險％，或取消全部勾選使用預設 1%。")
+rmEffectivePct = rmUseCustom ? rmCustomPct : rmUseFullKelly ? rmFullKellyPct : rmUseHalfKelly ? rmFullKellyPct * 0.5 : rmUseQuarterKelly ? rmFullKellyPct * 0.25 : 1.0
+riskPct = rmEffectivePct / 100.0
+// END USER RISK CHECKBOXES
 atrMult   = input.float(1.5, "Initial stop ATR multiplier", step=0.1)
 
 // Python uses pandas ewm(adjust=False), seeded from the first row in its
