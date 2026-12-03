@@ -13,7 +13,24 @@ strategy("R02 | Volume_Donchian20 | Chart-following", overlay=true, initial_capi
      calc_on_order_fills=false, process_orders_on_close=false)
 warmTime = input.time(timestamp("2021-07-18T16:00:00+00:00"), "Indicator seed start UTC (reference warm-up)")
 startTime = input.time(timestamp("2021-10-10T00:00:00+00:00"), "Trade start UTC (no expiry)")
-riskPct = input.float(20.27613790380194, "Fixed initial-capital risk % (reference, NOT auto Kelly)", minval=0.000001)
+// BEGIN USER RISK CHECKBOXES: only position sizing; signals and exits unchanged.
+// Fixed INITIAL-capital risk, not current-equity compounding. None checked = 1%.
+// Check exactly ONE mode. Kelly reference is chart-specific and user-adjustable.
+// Kelly reference verified against saved IS evidence.
+rmUseCustom = input.bool(false, "使用自訂單筆虧損％", inline="custom", group="倉位風險")
+rmCustomPct = input.float(1.0, "虧損％", minval=0.000001, maxval=100.0, step=0.1, inline="custom", group="倉位風險")
+rmUseFullKelly = input.bool(false, "全 Kelly（凱利）", inline="kelly", group="倉位風險")
+rmUseHalfKelly = input.bool(false, "半 Kelly", inline="kelly", group="倉位風險")
+rmUseQuarterKelly = input.bool(false, "1/4 Kelly", inline="kelly", group="倉位風險")
+rmFullKellyPct = input.float(20.27613790380194, "全 Kelly 基準風險％（可調；更換商品週期須重核）", minval=0.0, maxval=100.0, step=0.000001, group="倉位風險")
+rmSelectedCount = (rmUseCustom ? 1 : 0) + (rmUseFullKelly ? 1 : 0) + (rmUseHalfKelly ? 1 : 0) + (rmUseQuarterKelly ? 1 : 0)
+if rmSelectedCount > 1
+    runtime.error("倉位風險只能勾選一種：自訂％、全 Kelly、半 Kelly、1/4 Kelly；全部不勾＝1%。")
+if (rmUseFullKelly or rmUseHalfKelly or rmUseQuarterKelly) and rmFullKellyPct <= 0
+    runtime.error("尚無有效 Kelly 基準；請填入已核對的全 Kelly 風險％，或取消全部勾選使用預設 1%。")
+rmEffectivePct = rmUseCustom ? rmCustomPct : rmUseFullKelly ? rmFullKellyPct : rmUseHalfKelly ? rmFullKellyPct * 0.5 : rmUseQuarterKelly ? rmFullKellyPct * 0.25 : 1.0
+riskPct = rmEffectivePct
+// END USER RISK CHECKBOXES
 atrMult = input.float(1.5, "Initial ATR14 stop multiplier", minval=0.000001)
 tpR = input.float(0.0, "Fixed TP in R (0 = none)", minval=0.0)
 trailATR = input.float(0.0, "Trailing ATR multiplier (0 = none)", minval=0.0)
