@@ -1,6 +1,106 @@
 [
   {
     "new_rank": 1,
+    "original_id": 3,
+    "strategy": "Supertrend10_3",
+    "branch": "strategy/rank-03-supertrend10-3",
+    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.pine",
+    "pine_blob_sha": "9ca6419708eed2ec1fc38722d3e9d95e0007368f",
+    "pine_controls_readback_verified": true,
+    "original_headline_return_pct": 1868.46,
+    "original_headline_dd_pct": 32.17,
+    "headline_return_pct": 3919.612304313638,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_03_fresh_trades.csv",
+    "highest": {
+      "return_pct": 3919.612304313638,
+      "closed_dd_pct": 35.47454461478816,
+      "trades": 325,
+      "halted": false,
+      "method": "原排名設定",
+      "risk_pct": 24.543982453165512,
+      "conservative_dd_bound_pct": 68.71453204839739,
+      "oos_return_pct": 705.1317672028379,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 1756.672350533287,
+      "closed_dd_pct": 31.81255785945166,
+      "trades": 325,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 11.0,
+      "conservative_dd_bound_pct": 39.82880739466093,
+      "oos_return_pct": 316.0224488439057,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_03_ohlcv.csv",
+      "data_sha256": "eb0a7be6cc61432f82c1af37cad902454062bc04aac95647377945f46dd0475d",
+      "trades_file": "rank_03_fresh_trades.csv",
+      "trades_sha256": "224f934790af74ccac5266fa00b847e85d4a7a50292b99b8a7bc8a8010d88caf",
+      "training_trades": 251,
+      "evidence_trades": 325,
+      "full_kelly_pct": 11.700069798521232,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
+  },
+  {
+    "new_rank": 2,
+    "original_id": 4,
+    "strategy": "Supertrend+EMA200",
+    "branch": "strategy/rank-04-supertrend-ema200",
+    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.pine",
+    "pine_blob_sha": "aa177bc06b3832a44f453ab4cea53d95519ff209",
+    "pine_controls_readback_verified": true,
+    "original_headline_return_pct": 1836.6,
+    "original_headline_dd_pct": 42.15,
+    "headline_return_pct": 3669.743147540429,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_04_fresh_trades.csv",
+    "highest": {
+      "return_pct": 3669.743147540429,
+      "closed_dd_pct": 49.58565082365394,
+      "trades": 600,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 20.0,
+      "conservative_dd_bound_pct": 62.7805203417905,
+      "oos_return_pct": 732.7017317567294,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 917.4357868851085,
+      "closed_dd_pct": 32.81439982096328,
+      "trades": 600,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 5.0,
+      "conservative_dd_bound_pct": 39.39078421995784,
+      "oos_return_pct": 183.17543293918234,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_04_ohlcv.csv",
+      "data_sha256": "315c3920c6af8bb7f10fafd67f3c6300595411a35c7104bfa6202a7893ab19f3",
+      "trades_file": "rank_04_fresh_trades.csv",
+      "trades_sha256": "5dbef9f2a28455a8a0ab4264fcead00f0fb0964bdb7baf16d3c21ec1866ab519",
+      "training_trades": 472,
+      "evidence_trades": 600,
+      "full_kelly_pct": 8.224797443199543,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
+  },
+  {
+    "new_rank": 3,
     "original_id": 1,
     "strategy": "EMA50_200",
     "branch": "strategy/rank-01-ema50-200",
@@ -12,7 +112,7 @@
     "headline_return_pct": 3311.5225227273745,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "verified_source_csv_and_all_saved_trades_reproduced",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_3h_original",
     "highest": {
@@ -36,10 +136,11 @@
       "oos_return_pct": -20.119562348000105,
       "conservative_dd_bound_pct": 38.50900059084494,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 2,
+    "new_rank": 4,
     "original_id": 2,
     "strategy": "Volume_Donchian20",
     "branch": "strategy/rank-02-volume-donchian20",
@@ -51,7 +152,7 @@
     "headline_return_pct": 1879.6549263928582,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\legacy_BTCUSDT_8h_original",
     "highest": {
@@ -75,48 +176,61 @@
       "oos_return_pct": 197.72569747034098,
       "conservative_dd_bound_pct": 39.846749601265415,
       "dd40_eligible": true
-    }
-  },
-  {
-    "new_rank": 3,
-    "original_id": 3,
-    "strategy": "Supertrend10_3",
-    "branch": "strategy/rank-03-supertrend10-3",
-    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.pine",
-    "pine_blob_sha": "8e38d613af5d8419ef0d5a2904ff1c51f9b67cee",
-    "pine_controls_readback_verified": true,
-    "original_headline_return_pct": 1868.46,
-    "original_headline_dd_pct": 32.17,
-    "headline_return_pct": 1868.46,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；原 Pine 為舊日線設定、7 月暖機；排名為 3h、9 月暖機，須同版回測",
-    "source_validation": "verified_source_csv_and_all_saved_trades_reproduced",
-    "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_3h_original",
-    "highest": null,
-    "best_under_40": null
-  },
-  {
-    "new_rank": 4,
-    "original_id": 4,
-    "strategy": "Supertrend+EMA200",
-    "branch": "strategy/rank-04-supertrend-ema200",
-    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.pine",
-    "pine_blob_sha": "e9fe4134de62df8d9a9635c84ea85fa55ac54250",
-    "pine_controls_readback_verified": true,
-    "original_headline_return_pct": 1836.6,
-    "original_headline_dd_pct": 42.15,
-    "headline_return_pct": 1836.6,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；原 Pine 為舊 rank40、7 月暖機；排名為 SOL 2h、9 月暖機，須同版回測",
-    "source_validation": "saved_ohlcv_hash",
-    "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_2h_compound",
-    "highest": null,
-    "best_under_40": null
+    },
+    "rebuild": null
   },
   {
     "new_rank": 5,
+    "original_id": 6,
+    "strategy": "MACD12_26_9",
+    "branch": "strategy/rank-06-macd12-26-9",
+    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.pine",
+    "pine_blob_sha": "e4820251f4c8fbd4e55a91c54d2f87c8ec03297d",
+    "pine_controls_readback_verified": true,
+    "original_headline_return_pct": 1405.73,
+    "original_headline_dd_pct": 37.08,
+    "headline_return_pct": 1652.144274898825,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_06_fresh_trades.csv",
+    "highest": {
+      "return_pct": 1652.144274898825,
+      "closed_dd_pct": 36.18891122856303,
+      "trades": 262,
+      "halted": false,
+      "method": "原排名設定",
+      "risk_pct": 20.067019278926047,
+      "conservative_dd_bound_pct": 53.844453290082726,
+      "oos_return_pct": 452.2827617213309,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 905.6445688958196,
+      "closed_dd_pct": 30.203860262208693,
+      "trades": 262,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 11.0,
+      "conservative_dd_bound_pct": 39.84385110182586,
+      "oos_return_pct": 247.9247321080413,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_06_ohlcv.csv",
+      "data_sha256": "6f2281a1e549b03637f8e6713ebbf69f7b302d79a3e1e07dc56cc7b3440796e7",
+      "trades_file": "rank_06_fresh_trades.csv",
+      "trades_sha256": "f03574759f60262fb0887f7165827329ab018f195187c08ce508d0cd76148eb9",
+      "training_trades": 209,
+      "evidence_trades": 262,
+      "full_kelly_pct": 16.723228719224366,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
+  },
+  {
+    "new_rank": 6,
     "original_id": 13,
     "strategy": "MACD+RSI50",
     "branch": "strategy/rank-13-macd-rsi50",
@@ -128,7 +242,7 @@
     "headline_return_pct": 1627.6117813808123,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "verified_source_csv_and_all_saved_trades_reproduced",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_3h_compound",
     "highest": {
@@ -152,10 +266,11 @@
       "oos_return_pct": -35.13429880858842,
       "conservative_dd_bound_pct": 39.32118657479223,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 6,
+    "new_rank": 7,
     "original_id": 5,
     "strategy": "Donchian20_10",
     "branch": "strategy/rank-05-donchian20-10",
@@ -167,7 +282,7 @@
     "headline_return_pct": 1627.3260393038775,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_6h_original",
     "highest": {
@@ -191,10 +306,11 @@
       "oos_return_pct": 12.120758474369381,
       "conservative_dd_bound_pct": 39.96432885714366,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 7,
+    "new_rank": 8,
     "original_id": 8,
     "strategy": "Donchian20_Volume_EMA200",
     "branch": "strategy/rank-08-donchian20-volume-ema200",
@@ -206,7 +322,7 @@
     "headline_return_pct": 1436.6112274601444,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "verified_source_csv_and_all_saved_trades_reproduced",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_3h_new",
     "highest": {
@@ -230,26 +346,8 @@
       "oos_return_pct": -7.699306973561783,
       "conservative_dd_bound_pct": 39.01550270742763,
       "dd40_eligible": true
-    }
-  },
-  {
-    "new_rank": 8,
-    "original_id": 6,
-    "strategy": "MACD12_26_9",
-    "branch": "strategy/rank-06-macd12-26-9",
-    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.pine",
-    "pine_blob_sha": "0778758c0929d88eb31b688e8218d6832a729c7e",
-    "pine_controls_readback_verified": true,
-    "original_headline_return_pct": 1405.73,
-    "original_headline_dd_pct": 37.08,
-    "headline_return_pct": 1405.73,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；原 Pine 為 XRP 日線訊號出場；排名為 SOL 12h 固定 4R，不能套用",
-    "source_validation": "saved_ohlcv_hash",
-    "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_12h_original",
-    "highest": null,
-    "best_under_40": null
+    },
+    "rebuild": null
   },
   {
     "new_rank": 9,
@@ -264,7 +362,7 @@
     "headline_return_pct": 1272.6546752272293,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "verified_source_csv_and_all_saved_trades_reproduced",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_3h_new",
     "highest": {
@@ -288,7 +386,8 @@
       "oos_return_pct": -126.243059466838,
       "conservative_dd_bound_pct": 39.61421045803416,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 10,
@@ -296,18 +395,49 @@
     "strategy": "Supertrend+RSI50",
     "branch": "strategy/rank-07-supertrend-rsi50",
     "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-07-supertrend-rsi50/strategy.pine",
-    "pine_blob_sha": "b901df00c73f1091ad580ce32adbaaed7e4e006d",
+    "pine_blob_sha": "1cd67911eba1a12d27f8f8ef562ea628afa414a9",
     "pine_controls_readback_verified": true,
     "original_headline_return_pct": 1250.27,
     "original_headline_dd_pct": 29.35,
-    "headline_return_pct": 1250.27,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；缺匹配原始交易紀錄",
-    "source_validation": null,
-    "ledger": null,
-    "highest": null,
-    "best_under_40": null
+    "headline_return_pct": 1227.7982941505816,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_07_fresh_trades.csv",
+    "highest": {
+      "return_pct": 1227.7982941505816,
+      "closed_dd_pct": 39.08769625750217,
+      "trades": 112,
+      "halted": false,
+      "method": "全 Kelly",
+      "risk_pct": 21.320573740838263,
+      "conservative_dd_bound_pct": 46.90219279330734,
+      "oos_return_pct": 150.69438855794684,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 777.4310941400198,
+      "closed_dd_pct": 32.900702488157116,
+      "trades": 112,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 13.5,
+      "conservative_dd_bound_pct": 39.9941839528313,
+      "oos_return_pct": 95.41836304506019,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_07_ohlcv.csv",
+      "data_sha256": "f867a419ab20aa999b5c2a2c89e8bd62d2edfe505f987dc7ed1f7f684a3a644f",
+      "trades_file": "rank_07_fresh_trades.csv",
+      "trades_sha256": "fa563446df6e4276b2116ec979c5cddd277c3167f7febe78b130ba428be98613",
+      "training_trades": 90,
+      "evidence_trades": 112,
+      "full_kelly_pct": 21.320573740838263,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
   },
   {
     "new_rank": 11,
@@ -322,7 +452,7 @@
     "headline_return_pct": 1213.4698005948694,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_8h_compound",
     "highest": {
@@ -346,7 +476,8 @@
       "oos_return_pct": 46.73790325381785,
       "conservative_dd_bound_pct": 39.81949045523753,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 12,
@@ -361,7 +492,7 @@
     "headline_return_pct": 1124.3645201882032,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_4h_new",
     "highest": {
@@ -385,7 +516,8 @@
       "oos_return_pct": 73.74140720400004,
       "conservative_dd_bound_pct": 39.6664507686542,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 13,
@@ -400,7 +532,7 @@
     "headline_return_pct": 887.1551874745793,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\legacy_BTCUSDT_6h_fixed",
     "highest": {
@@ -424,7 +556,8 @@
       "oos_return_pct": 109.94584904334049,
       "conservative_dd_bound_pct": 39.88796938790942,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 14,
@@ -439,7 +572,7 @@
     "headline_return_pct": 863.2628449384006,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\legacy_BTCUSDT_12h_compound",
     "highest": {
@@ -463,7 +596,8 @@
       "oos_return_pct": 31.047180665934746,
       "conservative_dd_bound_pct": 39.70511241907379,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 15,
@@ -478,7 +612,7 @@
     "headline_return_pct": 729.6135771540905,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_6h_new",
     "highest": {
@@ -502,7 +636,8 @@
       "oos_return_pct": -18.912981344419713,
       "conservative_dd_bound_pct": 39.63403918488156,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 16,
@@ -517,7 +652,7 @@
     "headline_return_pct": 481.42357433249475,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_ETHUSDT_6h_new",
     "highest": {
@@ -541,7 +676,8 @@
       "oos_return_pct": 102.58965256544457,
       "conservative_dd_bound_pct": 39.542002750451424,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 17,
@@ -556,7 +692,7 @@
     "headline_return_pct": 474.8107166867074,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_12h_new",
     "highest": {
@@ -580,7 +716,8 @@
       "oos_return_pct": 56.92615632009878,
       "conservative_dd_bound_pct": 39.86184505701469,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 18,
@@ -595,7 +732,7 @@
     "headline_return_pct": 471.6378411949175,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_6h_fixed",
     "highest": {
@@ -619,7 +756,8 @@
       "oos_return_pct": 14.995213732692836,
       "conservative_dd_bound_pct": 39.681732326172416,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 19,
@@ -634,7 +772,7 @@
     "headline_return_pct": 439.02795218742455,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_6h_compound",
     "highest": {
@@ -658,7 +796,8 @@
       "oos_return_pct": -140.9529453792276,
       "conservative_dd_bound_pct": 39.88447780848154,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 20,
@@ -673,7 +812,7 @@
     "headline_return_pct": 391.9210317578837,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_8h_fixed",
     "highest": {
@@ -697,7 +836,8 @@
       "oos_return_pct": -1.4644582832747535,
       "conservative_dd_bound_pct": 39.64688527725517,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 21,
@@ -712,7 +852,7 @@
     "headline_return_pct": 367.05515900198964,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_30m_fixed",
     "highest": {
@@ -736,7 +876,8 @@
       "oos_return_pct": -79.41362945537223,
       "conservative_dd_bound_pct": 39.83033760345965,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 22,
@@ -751,7 +892,7 @@
     "headline_return_pct": 341.29246762636114,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_12h_fixed",
     "highest": {
@@ -775,10 +916,61 @@
       "oos_return_pct": -5.712953597344277,
       "conservative_dd_bound_pct": 39.96311564338079,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 23,
+    "original_id": 30,
+    "strategy": "EMA200+RSI2_extreme",
+    "branch": "strategy/rank-30-ema200-rsi2-extreme",
+    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.pine",
+    "pine_blob_sha": "7bd59015faff9bed59cb91217faa1b737de7e5d0",
+    "pine_controls_readback_verified": true,
+    "original_headline_return_pct": 121.47,
+    "original_headline_dd_pct": 87.66,
+    "headline_return_pct": 277.9433953765967,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_30_fresh_trades.csv",
+    "highest": {
+      "return_pct": 277.9433953765967,
+      "closed_dd_pct": 91.33901886294795,
+      "trades": 256,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 12.5,
+      "conservative_dd_bound_pct": 98.97433955891427,
+      "oos_return_pct": 150.12813584149185,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 61.14754698285147,
+      "closed_dd_pct": 37.78667236339215,
+      "trades": 256,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 2.75,
+      "conservative_dd_bound_pct": 39.06209701071604,
+      "oos_return_pct": 33.02818988512821,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_30_ohlcv.csv",
+      "data_sha256": "a320328274cdd8142e1edaa82f7db37fdd5231e5c72515a0eaa6584e4c11c1be",
+      "trades_file": "rank_30_fresh_trades.csv",
+      "trades_sha256": "4839a6ddb681bb8e36d4a6f5ab0b7d474855ab83b72cef699ee6f132645c1f43",
+      "training_trades": 202,
+      "evidence_trades": 256,
+      "full_kelly_pct": 1.8973369909667182,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
+  },
+  {
+    "new_rank": 24,
     "original_id": 25,
     "strategy": "RSI14_EMA200",
     "branch": "strategy/rank-25-rsi14-ema200",
@@ -790,7 +982,7 @@
     "headline_return_pct": 271.5612232621458,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_30m_original",
     "highest": {
@@ -814,10 +1006,11 @@
       "oos_return_pct": -64.3632870859418,
       "conservative_dd_bound_pct": 39.26525480306471,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 24,
+    "new_rank": 25,
     "original_id": 26,
     "strategy": "EMA200+RSI2_mean_reversion",
     "branch": "strategy/rank-26-ema200-rsi2-mean-reversion",
@@ -829,7 +1022,7 @@
     "headline_return_pct": 262.8446557266683,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_ETHUSDT_8h_compound",
     "highest": {
@@ -853,10 +1046,11 @@
       "oos_return_pct": 16.55199023588542,
       "conservative_dd_bound_pct": 39.90580416433695,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 25,
+    "new_rank": 26,
     "original_id": 27,
     "strategy": "RSI2_EMA200",
     "branch": "strategy/rank-27-rsi2-ema200",
@@ -868,7 +1062,7 @@
     "headline_return_pct": 262.8446557266683,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_ETHUSDT_8h_original",
     "highest": {
@@ -892,10 +1086,11 @@
       "oos_return_pct": 16.55199023588542,
       "conservative_dd_bound_pct": 39.90580416433695,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
-    "new_rank": 26,
+    "new_rank": 27,
     "original_id": 29,
     "strategy": "Stoch14+EMA200",
     "branch": "strategy/rank-29-stoch14-ema200",
@@ -907,7 +1102,7 @@
     "headline_return_pct": 253.782690435903,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_ETHUSDT_8h_fixed",
     "highest": {
@@ -931,26 +1126,8 @@
       "oos_return_pct": 34.7490870856505,
       "conservative_dd_bound_pct": 39.36777847685327,
       "dd40_eligible": true
-    }
-  },
-  {
-    "new_rank": 27,
-    "original_id": 22,
-    "strategy": "Bollinger20+RSI14_reentry",
-    "branch": "strategy/rank-22-bollinger20-rsi14-reentry",
-    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.pine",
-    "pine_blob_sha": "6095eab170aba1fd906d3bed79e2f5b0222d6e7d",
-    "pine_controls_readback_verified": true,
-    "original_headline_return_pct": 239.96,
-    "original_headline_dd_pct": 44.17,
-    "headline_return_pct": 239.96,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；缺匹配原始交易紀錄",
-    "source_validation": null,
-    "ledger": null,
-    "highest": null,
-    "best_under_40": null
+    },
+    "rebuild": null
   },
   {
     "new_rank": 28,
@@ -958,18 +1135,49 @@
     "strategy": "Bollinger20_2",
     "branch": "strategy/rank-23-bollinger20-2",
     "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-23-bollinger20-2/strategy.pine",
-    "pine_blob_sha": "312547967da7db73c978d712a02624a2084ab5cc",
+    "pine_blob_sha": "006628d4d869e51d279ef4b721c463019e5dfa4d",
     "pine_controls_readback_verified": true,
     "original_headline_return_pct": 204.84,
     "original_headline_dd_pct": 57.25,
-    "headline_return_pct": 204.84,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；保存交易／實驗雜湊不一致",
-    "source_validation": null,
-    "ledger": null,
-    "highest": null,
-    "best_under_40": null
+    "headline_return_pct": 222.34035966318757,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_23_fresh_trades.csv",
+    "highest": {
+      "return_pct": 222.34035966318757,
+      "closed_dd_pct": 62.143386368630196,
+      "trades": 72,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 20.0,
+      "conservative_dd_bound_pct": 80.39420992657806,
+      "oos_return_pct": -36.57275678878825,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 94.49465285685467,
+      "closed_dd_pct": 35.372601747295704,
+      "trades": 72,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 8.5,
+      "conservative_dd_bound_pct": 39.82353553739606,
+      "oos_return_pct": -15.543421635235005,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_23_ohlcv.csv",
+      "data_sha256": "f17aef8566cb1c151f52f34c94cec0e01fa210501b5d8093a601f49f4070c721",
+      "trades_file": "rank_23_fresh_trades.csv",
+      "trades_sha256": "3eb673a060a71970496941d08275efcc25e664aeeff8961d8eaf793012f25cca",
+      "training_trades": 59,
+      "evidence_trades": 72,
+      "full_kelly_pct": 18.425951545343757,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": false
+    }
   },
   {
     "new_rank": 29,
@@ -984,7 +1192,7 @@
     "headline_return_pct": 182.6473064015111,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_SOLUSDT_12h_fixed",
     "highest": {
@@ -1008,26 +1216,58 @@
       "oos_return_pct": 6.659572359681889,
       "conservative_dd_bound_pct": 38.584580249295556,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   },
   {
     "new_rank": 30,
-    "original_id": 30,
-    "strategy": "EMA200+RSI2_extreme",
-    "branch": "strategy/rank-30-ema200-rsi2-extreme",
-    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.pine",
-    "pine_blob_sha": "0564ff7a4f1cfe548646eb37dca8dc4c2af09f36",
+    "original_id": 22,
+    "strategy": "Bollinger20+RSI14_reentry",
+    "branch": "strategy/rank-22-bollinger20-rsi14-reentry",
+    "pine_url": "https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.pine",
+    "pine_blob_sha": "b9e62e2e03fee397424ebf4f80966526498aa122",
     "pine_controls_readback_verified": true,
-    "original_headline_return_pct": 121.47,
-    "original_headline_dd_pct": 87.66,
-    "headline_return_pct": 121.47,
-    "original_headline_retained": true,
-    "original_risk_compared": false,
-    "status": "原值保留；保存交易／實驗雜湊不一致",
-    "source_validation": null,
-    "ledger": null,
-    "highest": null,
-    "best_under_40": null
+    "original_headline_return_pct": 239.96,
+    "original_headline_dd_pct": 44.17,
+    "headline_return_pct": 44.39095193414404,
+    "original_headline_retained": false,
+    "original_risk_compared": true,
+    "status": "本輪 Pine 決策模型重建；非 TV 實跑",
+    "source_validation": "fresh_pine_decision_model_and_hashed_ohlcv",
+    "ledger": "research/risk-validation-20261203/rank_22_fresh_trades.csv",
+    "highest": {
+      "return_pct": 44.39095193414404,
+      "closed_dd_pct": 91.19186473113649,
+      "trades": 49,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 7.75,
+      "conservative_dd_bound_pct": 94.8703460496104,
+      "oos_return_pct": 33.3491351051107,
+      "dd40_eligible": false
+    },
+    "best_under_40": {
+      "return_pct": 17.18359429708802,
+      "closed_dd_pct": 35.30007667011734,
+      "trades": 49,
+      "halted": false,
+      "method": "自訂風險％",
+      "risk_pct": 3.0,
+      "conservative_dd_bound_pct": 38.692962129488805,
+      "oos_return_pct": 12.909342621333172,
+      "dd40_eligible": true
+    },
+    "rebuild": {
+      "data_file": "rank_22_ohlcv.csv",
+      "data_sha256": "a1a143230b7a20cd1a552c39155c0d5515c65c0b85dc10beedbb791485ba9d1e",
+      "trades_file": "rank_22_fresh_trades.csv",
+      "trades_sha256": "9c5e68521155715262774a2ec78486976f960954d7730069a5adcc90bcbbb247",
+      "training_trades": 40,
+      "evidence_trades": 49,
+      "full_kelly_pct": 1.260222098998167,
+      "source_note": "Fresh research simulation of reviewed Pine decisions; NOT TradingView execution",
+      "fx_currency_conversion_corrected": true
+    }
   },
   {
     "new_rank": 31,
@@ -1042,7 +1282,7 @@
     "headline_return_pct": 37.42997198449527,
     "original_headline_retained": false,
     "original_risk_compared": true,
-    "status": "Python 交易重播可核對；TV 未驗證",
+    "status": "原研究逐筆重播；非 TV 實跑",
     "source_validation": "saved_ohlcv_hash",
     "ledger": "research\\multi-market-strategy-ranking\\results\\all_timeframes\\multi_BTCUSDT_6h_new",
     "highest": {
@@ -1066,6 +1306,7 @@
       "oos_return_pct": -10.44789263494234,
       "conservative_dd_bound_pct": 39.14052810721865,
       "dd40_eligible": true
-    }
+    },
+    "rebuild": null
   }
 ]
