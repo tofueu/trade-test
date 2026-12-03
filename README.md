@@ -1,151 +1,62 @@
 # Trade Test｜多市場交易策略研究
 
-本倉庫收錄五年多市場研究的策略條件、回測程式與收益排名。總榜涵蓋 31 種核心策略規則，展開不同出場法、商品及倉位法。
+本倉庫收錄 31 種核心策略；每種策略的 Python 與 Pine 由獨立分支提供。首頁每列最後的「Pine」就是該策略可直接檢視及下載的最新 `strategy.pine`。
 
-> 🚀 **架構升級**：為確保首頁瀏覽極速流暢，**每一種策略均擁有獨立的分支與完整代碼**。點擊表格中的策略名稱或代碼按鈕，即可直接超連結前往該分支查看完整程式碼與下載。
+## Pine 更新與使用
 
-## 📊 31 種核心策略綜合實力排行榜（分支直達）
+- **2026-12-03：31 個策略分支、62 份 Pine 已更新並讀回核對。** 首頁連結的 `strategy.pine` 與各分支研究目錄內同版副本一致。
+- 輸入選項有「自訂單筆虧損％＋可填比例」、「全 Kelly」、「半 Kelly」、「1/4 Kelly」四個勾選框。**全部不勾選＝初始資金風險 1%；一次只能勾選一種。**
+- 比例改變的是倉位；原進出場、止損與止盈規則不變。Kelly 基準可調，但更換商品／週期不會自動重估；原編號 22／23／30 缺可信基準，使用 Kelly 前須填入有效估計。
+- GitHub 原碼已更新；尚未在 TradingView 編譯／套用。下表最高收益不是目前預設 1% 的績效，也不能當作實盤或未來保證。
 
-| 排名 | 策略名稱 (分支直達) | 最佳配置 | 五年最大收益 | 交易次數 | 最大回撤 | Python 代碼 | Pine 代碼 |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | [EMA50_200](https://github.com/tofueu/trade-test/tree/strategy/rank-01-ema50-200) | SOLUSDT / 3h | **+2264.16%** | 85 | 84.69% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-01-ema50-200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-01-ema50-200/strategy.pine) |
-| **02** | [Volume_Donchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-02-volume-donchian20) | BTCUSDT / 8h | **+1879.65%** | 117 | 35.64% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-02-volume-donchian20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-02-volume-donchian20/strategy.pine) |
-| **03** | [Supertrend10_3](https://github.com/tofueu/trade-test/tree/strategy/rank-03-supertrend10-3) | SOLUSDT / 3h | **+1868.46%** | 325 | 32.17% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.pine) |
-| **04** | [Supertrend+EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-04-supertrend-ema200) | SOLUSDT / 2h | **+1836.6%** | 600 | 42.15% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.pine) |
-| **05** | [Donchian20_10](https://github.com/tofueu/trade-test/tree/strategy/rank-05-donchian20-10) | SOLUSDT / 6h | **+1421.65%** | 203 | 52.92% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-05-donchian20-10/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-05-donchian20-10/strategy.pine) |
-| **06** | [MACD12_26_9](https://github.com/tofueu/trade-test/tree/strategy/rank-06-macd12-26-9) | SOLUSDT / 12h | **+1405.73%** | 263 | 37.08% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.pine) |
-| **07** | [Supertrend+RSI50](https://github.com/tofueu/trade-test/tree/strategy/rank-07-supertrend-rsi50) | SOLUSDT / 1d | **+1250.27%** | 118 | 29.35% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-07-supertrend-rsi50/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-07-supertrend-rsi50/strategy.pine) |
-| **08** | [Donchian20_Volume_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-08-donchian20-volume-ema200) | SOLUSDT / 3h | **+1133.04%** | 244 | 71.26% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-08-donchian20-volume-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-08-donchian20-volume-ema200/strategy.pine) |
-| **09** | [EMA20_50_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-09-ema20-50-adx20) | SOLUSDT / 4h | **+1124.36%** | 73 | 53.96% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-09-ema20-50-adx20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-09-ema20-50-adx20/strategy.pine) |
-| **10** | [Donchian20+MACD](https://github.com/tofueu/trade-test/tree/strategy/rank-10-donchian20-macd) | SOLUSDT / 8h | **+1054.51%** | 205 | 53.72% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-10-donchian20-macd/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-10-donchian20-macd/strategy.pine) |
-| **11** | [Keltner20_1.5ATR_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-11-keltner20-1.5atr-ema200) | SOLUSDT / 3h | **+938.71%** | 368 | 35.28% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-11-keltner20-1.5atr-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-11-keltner20-1.5atr-ema200/strategy.pine) |
-| **12** | [WEMA20_50+MACD](https://github.com/tofueu/trade-test/tree/strategy/rank-12-wema20-50-macd) | BTCUSDT / 12h | **+863.26%** | 109 | 56.63% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-12-wema20-50-macd/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-12-wema20-50-macd/strategy.pine) |
-| **13** | [MACD+RSI50](https://github.com/tofueu/trade-test/tree/strategy/rank-13-macd-rsi50) | SOLUSDT / 3h | **+813.81%** | 1319 | 56.93% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-13-macd-rsi50/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-13-macd-rsi50/strategy.pine) |
-| **14** | [Turtle55_20_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-14-turtle55-20-ema200) | SOLUSDT / 6h | **+717.61%** | 82 | 50.78% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-14-turtle55-20-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-14-turtle55-20-ema200/strategy.pine) |
-| **15** | [Supertrend+EMA200_flip](https://github.com/tofueu/trade-test/tree/strategy/rank-15-supertrend-ema200-flip) | SOLUSDT / 6h | **+468.16%** | 73 | 60.88% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-15-supertrend-ema200-flip/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-15-supertrend-ema200-flip/strategy.pine) |
-| **16** | [MACD_EMA200_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-16-macd-ema200-adx20) | SOLUSDT / 12h | **+449.8%** | 72 | 40.52% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-16-macd-ema200-adx20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-16-macd-ema200-adx20/strategy.pine) |
-| **17** | [Donchian20+ADX14](https://github.com/tofueu/trade-test/tree/strategy/rank-17-donchian20-adx14) | BTCUSDT / 6h | **+443.58%** | 220 | 37.4% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-17-donchian20-adx14/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-17-donchian20-adx14/strategy.pine) |
-| **18** | [WEMA20_50+Donchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-18-wema20-50-donchian20) | SOLUSDT / 6h | **+366.98%** | 86 | 34.95% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-18-wema20-50-donchian20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-18-wema20-50-donchian20/strategy.pine) |
-| **19** | [EMA200+MACD_cross](https://github.com/tofueu/trade-test/tree/strategy/rank-19-ema200-macd-cross) | SOLUSDT / 12h | **+341.29%** | 120 | 31.21% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-19-ema200-macd-cross/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-19-ema200-macd-cross/strategy.pine) |
-| **20** | [WEMA20_50+DailyDonchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-20-wema20-50-dailydonchian20) | SOLUSDT / 8h | **+333.67%** | 150 | 34.65% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-20-wema20-50-dailydonchian20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-20-wema20-50-dailydonchian20/strategy.pine) |
-| **21** | [Supertrend_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-21-supertrend-adx20) | ETHUSDT / 6h | **+240.71%** | 81 | 33.65% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-21-supertrend-adx20/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-21-supertrend-adx20/strategy.pine) |
-| **22** | [Bollinger20+RSI14_reentry](https://github.com/tofueu/trade-test/tree/strategy/rank-22-bollinger20-rsi14-reentry) | USDJPY=X / 1d | **+239.96%** | 71 | 44.17% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.pine) |
-| **23** | [Bollinger20_2](https://github.com/tofueu/trade-test/tree/strategy/rank-23-bollinger20-2) | BTCUSDT / 1d | **+204.84%** | 72 | 57.25% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-23-bollinger20-2/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-23-bollinger20-2/strategy.pine) |
-| **24** | [EMA200+RSI14_pullback](https://github.com/tofueu/trade-test/tree/strategy/rank-24-ema200-rsi14-pullback) | SOLUSDT / 30m | **+201.21%** | 162 | 36.82% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-24-ema200-rsi14-pullback/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-24-ema200-rsi14-pullback/strategy.pine) |
-| **25** | [RSI14_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-25-rsi14-ema200) | SOLUSDT / 30m | **+161.39%** | 155 | 42.17% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-25-rsi14-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-25-rsi14-ema200/strategy.pine) |
-| **26** | [EMA200+RSI2_mean_reversion](https://github.com/tofueu/trade-test/tree/strategy/rank-26-ema200-rsi2-mean-reversion) | ETHUSDT / 8h | **+161.11%** | 224 | 37.81% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-26-ema200-rsi2-mean-reversion/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-26-ema200-rsi2-mean-reversion/strategy.pine) |
-| **27** | [RSI2_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-27-rsi2-ema200) | ETHUSDT / 8h | **+161.11%** | 224 | 37.81% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-27-rsi2-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-27-rsi2-ema200/strategy.pine) |
-| **28** | [WEMA20_50+DailyMACD](https://github.com/tofueu/trade-test/tree/strategy/rank-28-wema20-50-dailymacd) | SOLUSDT / 12h | **+130.46%** | 76 | 60.77% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-28-wema20-50-dailymacd/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-28-wema20-50-dailymacd/strategy.pine) |
-| **29** | [Stoch14+EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-29-stoch14-ema200) | ETHUSDT / 8h | **+126.89%** | 212 | 34.98% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-29-stoch14-ema200/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-29-stoch14-ema200/strategy.pine) |
-| **30** | [EMA200+RSI2_extreme](https://github.com/tofueu/trade-test/tree/strategy/rank-30-ema200-rsi2-extreme) | ETHUSDT / 4h | **+121.47%** | 273 | 87.66% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.pine) |
-| **31** | [BB_Reentry_RSI_ADX25](https://github.com/tofueu/trade-test/tree/strategy/rank-31-bb-reentry-rsi-adx25) | BTCUSDT / 6h | **+18.71%** | 112 | 47.09% | [🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-31-bb-reentry-rsi-adx25/strategy.py) | [🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-31-bb-reentry-rsi-adx25/strategy.pine) |
+## 31 種策略更新排行（包含原設定）
 
----
+**排序：** 有可核對紀錄的策略，將原設定、1／3／5／7／10%、全／半／1/4 Kelly 及自訂 0.25%～20%（每 0.25%）一起比較；依完整跑完的最高收益由高至低排序。不是所有連續比例、所有商品與週期的全域最佳。
+**保留原值：** 尚未確認的 7 種策略，其原最高收益、回撤及交易次數完整保留，仍參與本表排序，但不標為通過。原編號維持分支名稱，不因新排行改名。
+**回撤口徑：** 平倉最大回撤逐筆重播；浮動欄為涵蓋持倉 OHLC 的保守回撤上界，可能高估。40% 候選只採浮動上界≤40%，不把舊平倉回撤當成浮動回撤。
+**歷史口徑：** 2021-10-10 至 2026-10-10；固定初始資金、不複利。成本為原 Python 每邊手續費 0.05%＋滑價 0.05%，未模擬實際強平／funding，未驗證 TV 成交一致性。
 
-## 🏆 單組收益 Top 100 排行榜
+[完整同列比較：1／3／5／7／10%、全／半／1/4 Kelly、原設定與最佳](docs/risk-comparison-20261203.md) · [全部候選排序 CSV](docs/risk-candidate-ranking-20261203.csv) · [來源核對紀錄](docs/risk-verification-20261203.json)
 
-| 總排名 | 策略 | 商品 | 週期 | 出場方式 | 收益率 | 交易筆數 | 最大回撤 |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | EMA50_200 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+2264.16%** | 85 | 84.69% |
-| 2 | Volume_Donchian20 | BTCUSDT | 8h | 訊號出場(無固定TP) | **+1879.65%** | 117 | 35.64% |
-| 3 | Volume_Donchian20 | BTCUSDT | 8h | 訊號出場 | **+1879.65%** | 117 | 35.64% |
-| 4 | Supertrend10_3 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+1868.46%** | 325 | 32.17% |
-| 5 | Supertrend+EMA200 | SOLUSDT | 2h | 訊號出場 | **+1836.6%** | 600 | 42.15% |
-| 6 | Supertrend+EMA200 | SOLUSDT | 2h | 訊號出場(無固定TP) | **+1836.6%** | 600 | 42.15% |
-| 7 | EMA50_200 | SOLUSDT | 45m | 訊號出場(無固定TP) | **+1742.58%** | 325 | 85.28% |
-| 8 | Volume_Donchian20 | BTCUSDT | 8h | ATR移動止盈3x+訊號出場 | **+1551.14%** | 117 | 30.61% |
-| 9 | Supertrend+EMA200 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+1520.7%** | 435 | 52.52% |
-| 10 | Volume_Donchian20 | SOLUSDT | 6h | 訊號出場(無固定TP) | **+1475.45%** | 154 | 55.31% |
-| 11 | Donchian20_10 | SOLUSDT | 6h | 訊號出場(無固定TP) | **+1421.65%** | 203 | 52.92% |
-| 12 | Donchian20_10 | SOLUSDT | 6h | 訊號出場 | **+1421.65%** | 203 | 52.92% |
-| 13 | MACD12_26_9 | SOLUSDT | 12h | 固定4R+訊號出場 | **+1405.73%** | 263 | 37.08% |
-| 14 | MACD12_26_9 | SOLUSDT | 12h | 訊號出場(無固定TP) | **+1353.62%** | 263 | 35.08% |
-| 15 | MACD12_26_9 | SOLUSDT | 12h | ATR移動止盈3x+訊號出場 | **+1341.22%** | 263 | 43.09% |
-| 16 | MACD12_26_9 | SOLUSDT | 12h | ATR移動止盈2x+訊號出場 | **+1339.48%** | 263 | 24.79% |
-| 17 | Volume_Donchian20 | SOLUSDT | 4h | 訊號出場(無固定TP) | **+1254.46%** | 239 | 62.48% |
-| 18 | Supertrend+RSI50 | SOLUSDT | 1d | 訊號出場 | **+1250.27%** | 118 | 29.35% |
-| 19 | Supertrend+RSI50 | SOLUSDT | 1d | 訊號出場(無固定TP) | **+1250.27%** | 118 | 29.35% |
-| 20 | Supertrend10_3 | SOLUSDT | 2h | 訊號出場 | **+1234.65%** | 476 | 63.67% |
-| 21 | Supertrend10_3 | SOLUSDT | 2h | 訊號出場(無固定TP) | **+1234.65%** | 476 | 63.67% |
-| 22 | Donchian20_10 | BTCUSDT | 8h | 訊號出場(無固定TP) | **+1184.42%** | 137 | 36.09% |
-| 23 | MACD12_26_9 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+1169.55%** | 1079 | 86.9% |
-| 24 | MACD12_26_9 | SOLUSDT | 12h | 固定1R+訊號出場 | **+1165.9%** | 263 | 24.45% |
-| 25 | Supertrend+EMA200 | BTCUSDT | 12h | ATR移動止盈3x+訊號出場 | **+1154.79%** | 81 | 32.74% |
-| 26 | MACD12_26_9 | SOLUSDT | 12h | 固定1.5R+訊號出場 | **+1150.35%** | 263 | 27.27% |
-| 27 | EMA50_200 | SOLUSDT | 1h | 訊號出場(無固定TP) | **+1139.16%** | 240 | 79.86% |
-| 28 | Donchian20_Volume_EMA200 | SOLUSDT | 3h | 固定止盈3R | **+1133.04%** | 244 | 71.26% |
-| 29 | EMA20_50_ADX20 | SOLUSDT | 4h | 訊號出場 | **+1124.36%** | 73 | 53.96% |
-| 30 | EMA20_50_ADX20 | SOLUSDT | 4h | 固定止盈3R | **+1124.36%** | 73 | 53.96% |
-| 31 | Supertrend10_3 | SOLUSDT | 4h | 訊號出場(無固定TP) | **+1123.08%** | 245 | 60.98% |
-| 32 | MACD12_26_9 | SOLUSDT | 12h | 固定3R+訊號出場 | **+1112.72%** | 263 | 34.79% |
-| 33 | Supertrend10_3 | BTCUSDT | 8h | 訊號出場(無固定TP) | **+1095.83%** | 124 | 54.7% |
-| 34 | Supertrend+RSI50 | SOLUSDT | 2h | 訊號出場(無固定TP) | **+1076.93%** | 1410 | 37.45% |
-| 35 | MACD12_26_9 | SOLUSDT | 12h | 固定2R+訊號出場 | **+1070.47%** | 263 | 32.16% |
-| 36 | Donchian20+MACD | SOLUSDT | 8h | 訊號出場 | **+1054.51%** | 205 | 53.72% |
-| 37 | Donchian20+MACD | SOLUSDT | 8h | 固定4R+訊號出場 | **+1054.51%** | 205 | 53.72% |
-| 38 | Donchian20_10 | BTCUSDT | 8h | ATR移動止盈3x+訊號出場 | **+1004.83%** | 137 | 31.23% |
-| 39 | Donchian20+MACD | SOLUSDT | 12h | 固定3R+訊號出場 | **+998.18%** | 133 | 54.47% |
-| 40 | MACD12_26_9 | SOLUSDT | 3h | ATR移動止盈3x+訊號出場 | **+997.89%** | 1079 | 88.73% |
-| 41 | Volume_Donchian20 | SOLUSDT | 2h | 訊號出場(無固定TP) | **+993.3%** | 500 | 30.92% |
-| 42 | Supertrend+EMA200 | BTCUSDT | 3h | 訊號出場(無固定TP) | **+980.46%** | 386 | 44.56% |
-| 43 | Volume_Donchian20 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+974.61%** | 314 | 88.41% |
-| 44 | Donchian20_10 | SOLUSDT | 8h | 訊號出場(無固定TP) | **+950.75%** | 151 | 44.88% |
-| 45 | Volume_Donchian20 | BTCUSDT | 4h | 訊號出場(無固定TP) | **+944.91%** | 256 | 45.54% |
-| 46 | Supertrend+RSI50 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+943.71%** | 946 | 33.52% |
-| 47 | Keltner20_1.5ATR_EMA200 | SOLUSDT | 3h | 固定止盈2R | **+938.71%** | 368 | 35.28% |
-| 48 | Volume_Donchian20 | SOLUSDT | 8h | 訊號出場(無固定TP) | **+931.54%** | 113 | 44.1% |
-| 49 | Supertrend+EMA200 | SOLUSDT | 12h | 訊號出場(無固定TP) | **+920.4%** | 105 | 57.58% |
-| 50 | MACD12_26_9 | BTCUSDT | 8h | 訊號出場(無固定TP) | **+919.88%** | 413 | 88.85% |
-| 51 | Supertrend+RSI50 | SOLUSDT | 6h | 訊號出場(無固定TP) | **+918.71%** | 467 | 46.87% |
-| 52 | Supertrend+EMA200 | SOLUSDT | 4h | 訊號出場(無固定TP) | **+906.93%** | 318 | 57.9% |
-| 53 | Supertrend+EMA200 | SOLUSDT | 6h | 訊號出場(無固定TP) | **+886.55%** | 193 | 85.18% |
-| 54 | Supertrend10_3 | BTCUSDT | 8h | ATR移動止盈3x+訊號出場 | **+870.27%** | 124 | 61.77% |
-| 55 | MACD12_26_9 | SOLUSDT | 2h | 訊號出場(無固定TP) | **+867.7%** | 1626 | 87.08% |
-| 56 | WEMA20_50+MACD | BTCUSDT | 12h | 訊號出場(無固定TP) | **+863.26%** | 109 | 56.63% |
-| 57 | WEMA20_50+MACD | BTCUSDT | 12h | 訊號出場 | **+863.26%** | 109 | 56.63% |
-| 58 | Supertrend10_3 | ETHUSDT | 12h | 固定1R+訊號出場 | **+863.1%** | 78 | 43.45% |
-| 59 | Volume_Donchian20 | SOLUSDT | 6h | 固定4R+訊號出場 | **+853.5%** | 154 | 45.47% |
-| 60 | Keltner20_1.5ATR_EMA200 | SOLUSDT | 6h | 訊號出場 | **+837.13%** | 179 | 33.43% |
-| 61 | Keltner20_1.5ATR_EMA200 | SOLUSDT | 6h | 固定止盈1.5R | **+837.13%** | 179 | 33.43% |
-| 62 | Donchian20_10 | BTCUSDT | 4h | 訊號出場(無固定TP) | **+821.09%** | 288 | 48.67% |
-| 63 | Supertrend+EMA200 | BTCUSDT | 4h | 訊號出場(無固定TP) | **+816.17%** | 283 | 42.49% |
-| 64 | MACD+RSI50 | SOLUSDT | 3h | 訊號出場(無固定TP) | **+813.81%** | 1319 | 56.93% |
-| 65 | Volume_Donchian20 | SOLUSDT | 4h | 固定4R+訊號出場 | **+813.62%** | 239 | 57.12% |
-| 66 | Supertrend+EMA200 | SOLUSDT | 8h | 訊號出場(無固定TP) | **+807.0%** | 160 | 39.9% |
-| 67 | Supertrend10_3 | SOLUSDT | 8h | 訊號出場(無固定TP) | **+786.07%** | 112 | 51.75% |
-| 68 | Volume_Donchian20 | SOLUSDT | 4h | ATR移動止盈3x+訊號出場 | **+777.19%** | 239 | 53.07% |
-| 69 | EMA50_200 | BTCUSDT | 3h | 訊號出場(無固定TP) | **+774.22%** | 75 | 55.12% |
-| 70 | Volume_Donchian20 | ETHUSDT | 8h | 訊號出場(無固定TP) | **+765.31%** | 127 | 75.99% |
-| 71 | Supertrend+RSI50 | SOLUSDT | 4h | 訊號出場(無固定TP) | **+764.2%** | 713 | 43.32% |
-| 72 | Supertrend+RSI50 | SOLUSDT | 12h | 訊號出場(無固定TP) | **+749.35%** | 219 | 54.35% |
-| 73 | Volume_Donchian20 | SOLUSDT | 4h | 固定2R+訊號出場 | **+742.04%** | 239 | 63.14% |
-| 74 | Supertrend+RSI50 | SOLUSDT | 8h | 固定4R+訊號出場 | **+738.31%** | 334 | 49.73% |
-| 75 | Supertrend+RSI50 | ETHUSDT | 6h | ATR移動止盈3x+訊號出場 | **+735.09%** | 506 | 54.44% |
-| 76 | Supertrend+EMA200 | ETHUSDT | 12h | 訊號出場(無固定TP) | **+729.49%** | 96 | 29.34% |
-| 77 | MACD12_26_9 | SOLUSDT | 6h | 訊號出場(無固定TP) | **+727.36%** | 559 | 44.05% |
-| 78 | Donchian20+MACD | SOLUSDT | 6h | 固定4R+訊號出場 | **+722.61%** | 265 | 39.74% |
-| 79 | Volume_Donchian20 | ETHUSDT | 8h | ATR移動止盈3x+訊號出場 | **+719.07%** | 127 | 56.55% |
-| 80 | Turtle55_20_EMA200 | SOLUSDT | 6h | 固定止盈3R | **+717.61%** | 82 | 50.78% |
-| 81 | Turtle55_20_EMA200 | SOLUSDT | 6h | 訊號出場 | **+717.61%** | 82 | 50.78% |
-| 82 | Volume_Donchian20 | SOLUSDT | 8h | ATR移動止盈3x+訊號出場 | **+708.73%** | 113 | 68.29% |
-| 83 | Supertrend10_3 | ETHUSDT | 12h | ATR移動止盈3x+訊號出場 | **+702.2%** | 78 | 64.35% |
-| 84 | Volume_Donchian20 | ETHUSDT | 8h | 固定2R+訊號出場 | **+701.96%** | 127 | 43.6% |
-| 85 | WEMA20_50+MACD | BTCUSDT | 8h | 訊號出場(無固定TP) | **+701.85%** | 175 | 35.56% |
-| 86 | Volume_Donchian20 | SOLUSDT | 2h | 固定4R+訊號出場 | **+694.97%** | 500 | 34.65% |
-| 87 | Donchian20_10 | SOLUSDT | 6h | 固定4R+訊號出場 | **+686.59%** | 203 | 37.7% |
-| 88 | Donchian20_Volume_EMA200 | SOLUSDT | 2h | 固定止盈3R | **+682.22%** | 390 | 52.35% |
-| 89 | MACD+RSI50 | SOLUSDT | 12h | 固定3R+訊號出場 | **+682.1%** | 307 | 25.41% |
-| 90 | MACD+RSI50 | SOLUSDT | 12h | 訊號出場 | **+682.1%** | 307 | 25.41% |
-| 91 | MACD12_26_9 | BTCUSDT | 8h | ATR移動止盈3x+訊號出場 | **+681.55%** | 413 | 87.75% |
-| 92 | MACD+RSI50 | BTCUSDT | 8h | 訊號出場(無固定TP) | **+677.62%** | 480 | 74.67% |
-| 93 | EMA50_200 | BTCUSDT | 3h | 固定4R+訊號出場 | **+674.25%** | 75 | 29.44% |
-| 94 | MACD+RSI50 | SOLUSDT | 8h | 固定4R+訊號出場 | **+666.12%** | 484 | 26.21% |
-| 95 | Volume_Donchian20 | BTCUSDT | 12h | ATR移動止盈3x+訊號出場 | **+654.27%** | 90 | 21.39% |
-| 96 | Supertrend10_3 | ETHUSDT | 12h | 訊號出場(無固定TP) | **+649.48%** | 78 | 53.68% |
-| 97 | MACD12_26_9 | SOLUSDT | 12h | 固定0.5R+訊號出場 | **+632.22%** | 263 | 35.64% |
-| 98 | Volume_Donchian20 | BTCUSDT | 8h | 固定3R+訊號出場 | **+629.77%** | 117 | 22.87% |
-| 99 | MACD12_26_9 | SOLUSDT | 8h | 訊號出場(無固定TP) | **+629.68%** | 421 | 22.0% |
-| 100 | Volume_Donchian20 | SOLUSDT | 2h | ATR移動止盈3x+訊號出場 | **+629.17%** | 500 | 43.95% |
+|新排名|原編號|策略（分支）|參考商品／週期|最高收益的資金安排|五年候選最高收益|交易次數|平倉最大回撤|浮動回撤保守上界|回撤≤40%內最佳：風險／收益／上界|確認狀態|Python|Pine|
+|---:|---:|---|---|---|---:|---:|---:|---:|---|---|---|---|
+|1|01|[EMA50_200](https://github.com/tofueu/trade-test/tree/strategy/rank-01-ema50-200)|SOLUSDT / 3h|自訂風險％ 20.000000%|**+3311.52%**|85|93.71%|≤105.15%|自訂風險％ 1.500000%／+248.36%／≤38.51%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-01-ema50-200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-01-ema50-200/strategy.pine)|
+|2|02|[Volume_Donchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-02-volume-donchian20)|BTCUSDT / 8h|原設定 20.276138%|**+1879.65%**|117|35.64%|≤53.10%|自訂風險％ 10.750000%／+996.56%／≤39.85%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-02-volume-donchian20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-02-volume-donchian20/strategy.pine)|
+|3|03|[Supertrend10_3](https://github.com/tofueu/trade-test/tree/strategy/rank-03-supertrend10-3)|SOLUSDT / 3h|沿用原列設定（未重核）|**+1868.46%**|325|32.17%|未確認（不填猜值）|未確認|原值保留；原 Pine 為舊日線設定、7 月暖機；排名為 3h、9 月暖機，須同版回測|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-03-supertrend10-3/strategy.pine)|
+|4|04|[Supertrend+EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-04-supertrend-ema200)|SOLUSDT / 2h|沿用原列設定（未重核）|**+1836.60%**|600|42.15%|未確認（不填猜值）|未確認|原值保留；原 Pine 為舊 rank40、7 月暖機；排名為 SOL 2h、9 月暖機，須同版回測|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-04-supertrend-ema200/strategy.pine)|
+|5|13|[MACD+RSI50](https://github.com/tofueu/trade-test/tree/strategy/rank-13-macd-rsi50)|SOLUSDT / 3h|自訂風險％ 20.000000%|**+1627.61%**|1319|71.63%|≤87.55%|自訂風險％ 3.250000%／+264.49%／≤39.32%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-13-macd-rsi50/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-13-macd-rsi50/strategy.pine)|
+|6|05|[Donchian20_10](https://github.com/tofueu/trade-test/tree/strategy/rank-05-donchian20-10)|SOLUSDT / 6h|自訂風險％ 20.000000%|**+1627.33%**|203|58.39%|≤77.98%|自訂風險％ 6.250000%／+508.54%／≤39.96%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-05-donchian20-10/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-05-donchian20-10/strategy.pine)|
+|7|08|[Donchian20_Volume_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-08-donchian20-volume-ema200)|SOLUSDT / 3h|自訂風險％ 20.000000%|**+1436.61%**|244|78.23%|≤85.04%|自訂風險％ 4.250000%／+305.28%／≤39.02%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-08-donchian20-volume-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-08-donchian20-volume-ema200/strategy.pine)|
+|8|06|[MACD12_26_9](https://github.com/tofueu/trade-test/tree/strategy/rank-06-macd12-26-9)|SOLUSDT / 12h|沿用原列設定（未重核）|**+1405.73%**|263|37.08%|未確認（不填猜值）|未確認|原值保留；原 Pine 為 XRP 日線訊號出場；排名為 SOL 12h 固定 4R，不能套用|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-06-macd12-26-9/strategy.pine)|
+|9|11|[Keltner20_1.5ATR_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-11-keltner20-1.5atr-ema200)|SOLUSDT / 3h|自訂風險％ 20.000000%|**+1272.65%**|368|38.89%|≤54.18%|自訂風險％ 11.750000%／+747.68%／≤39.61%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-11-keltner20-1.5atr-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-11-keltner20-1.5atr-ema200/strategy.pine)|
+|10|07|[Supertrend+RSI50](https://github.com/tofueu/trade-test/tree/strategy/rank-07-supertrend-rsi50)|SOLUSDT / 1d|沿用原列設定（未重核）|**+1250.27%**|118|29.35%|未確認（不填猜值）|未確認|原值保留；缺匹配原始交易紀錄|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-07-supertrend-rsi50/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-07-supertrend-rsi50/strategy.pine)|
+|11|10|[Donchian20+MACD](https://github.com/tofueu/trade-test/tree/strategy/rank-10-donchian20-macd)|SOLUSDT / 8h|自訂風險％ 20.000000%|**+1213.47%**|205|57.74%|≤68.40%|自訂風險％ 7.750000%／+470.22%／≤39.82%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-10-donchian20-macd/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-10-donchian20-macd/strategy.pine)|
+|12|09|[EMA20_50_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-09-ema20-50-adx20)|SOLUSDT / 4h|原設定 26.206081%|**+1124.36%**|73|53.96%|≤74.81%|自訂風險％ 12.000000%／+514.86%／≤39.67%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-09-ema20-50-adx20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-09-ema20-50-adx20/strategy.pine)|
+|13|17|[Donchian20+ADX14](https://github.com/tofueu/trade-test/tree/strategy/rank-17-donchian20-adx14)|BTCUSDT / 6h|自訂風險％ 20.000000%|**+887.16%**|220|45.29%|≤75.42%|自訂風險％ 8.000000%／+354.86%／≤39.89%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-17-donchian20-adx14/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-17-donchian20-adx14/strategy.pine)|
+|14|12|[WEMA20_50+MACD](https://github.com/tofueu/trade-test/tree/strategy/rank-12-wema20-50-macd)|BTCUSDT / 12h|全 Kelly 20.214340%|**+863.26%**|109|56.63%|≤66.49%|自訂風險％ 7.000000%／+298.94%／≤39.71%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-12-wema20-50-macd/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-12-wema20-50-macd/strategy.pine)|
+|15|14|[Turtle55_20_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-14-turtle55-20-ema200)|SOLUSDT / 6h|自訂風險％ 20.000000%|**+729.61%**|82|51.32%|≤64.68%|自訂風險％ 9.250000%／+337.45%／≤39.63%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-14-turtle55-20-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-14-turtle55-20-ema200/strategy.pine)|
+|16|21|[Supertrend_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-21-supertrend-adx20)|ETHUSDT / 6h|自訂風險％ 20.000000%|**+481.42%**|81|54.74%|≤61.24%|自訂風險％ 10.250000%／+246.73%／≤39.54%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-21-supertrend-adx20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-21-supertrend-adx20/strategy.pine)|
+|17|16|[MACD_EMA200_ADX20](https://github.com/tofueu/trade-test/tree/strategy/rank-16-macd-ema200-adx20)|SOLUSDT / 12h|自訂風險％ 20.000000%|**+474.81%**|72|42.31%|≤57.75%|自訂風險％ 12.250000%／+290.82%／≤39.86%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-16-macd-ema200-adx20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-16-macd-ema200-adx20/strategy.pine)|
+|18|15|[Supertrend+EMA200_flip](https://github.com/tofueu/trade-test/tree/strategy/rank-15-supertrend-ema200-flip)|SOLUSDT / 6h|自訂風險％ 20.000000%|**+471.64%**|73|61.34%|≤66.45%|自訂風險％ 11.500000%／+271.19%／≤39.68%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-15-supertrend-ema200-flip/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-15-supertrend-ema200-flip/strategy.pine)|
+|19|18|[WEMA20_50+Donchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-18-wema20-50-donchian20)|SOLUSDT / 6h|自訂風險％ 20.000000%|**+439.03%**|86|35.84%|≤46.35%|自訂風險％ 16.500000%／+362.20%／≤39.88%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-18-wema20-50-donchian20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-18-wema20-50-donchian20/strategy.pine)|
+|20|20|[WEMA20_50+DailyDonchian20](https://github.com/tofueu/trade-test/tree/strategy/rank-20-wema20-50-dailydonchian20)|SOLUSDT / 8h|自訂風險％ 20.000000%|**+391.92%**|150|40.70%|≤49.00%|自訂風險％ 16.000000%／+313.54%／≤39.65%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-20-wema20-50-dailydonchian20/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-20-wema20-50-dailydonchian20/strategy.pine)|
+|21|24|[EMA200+RSI14_pullback](https://github.com/tofueu/trade-test/tree/strategy/rank-24-ema200-rsi14-pullback)|SOLUSDT / 30m|自訂風險％ 20.000000%|**+367.06%**|162|59.94%|≤69.91%|自訂風險％ 10.000000%／+183.53%／≤39.83%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-24-ema200-rsi14-pullback/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-24-ema200-rsi14-pullback/strategy.pine)|
+|22|19|[EMA200+MACD_cross](https://github.com/tofueu/trade-test/tree/strategy/rank-19-ema200-macd-cross)|SOLUSDT / 12h|原設定 27.599418%|**+341.29%**|120|31.21%|≤39.96%|原設定 27.599418%／+341.29%／≤39.96%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-19-ema200-macd-cross/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-19-ema200-macd-cross/strategy.pine)|
+|23|25|[RSI14_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-25-rsi14-ema200)|SOLUSDT / 30m|自訂風險％ 20.000000%|**+271.56%**|155|46.52%|≤55.63%|自訂風險％ 5.000000%／+67.89%／≤39.27%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-25-rsi14-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-25-rsi14-ema200/strategy.pine)|
+|24|26|[EMA200+RSI2_mean_reversion](https://github.com/tofueu/trade-test/tree/strategy/rank-26-ema200-rsi2-mean-reversion)|ETHUSDT / 8h|自訂風險％ 20.000000%|**+262.84%**|224|44.29%|≤46.55%|原設定 12.259303%／+161.11%／≤39.91%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-26-ema200-rsi2-mean-reversion/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-26-ema200-rsi2-mean-reversion/strategy.pine)|
+|25|27|[RSI2_EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-27-rsi2-ema200)|ETHUSDT / 8h|自訂風險％ 20.000000%|**+262.84%**|224|44.29%|≤46.55%|原設定 12.259303%／+161.11%／≤39.91%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-27-rsi2-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-27-rsi2-ema200/strategy.pine)|
+|26|29|[Stoch14+EMA200](https://github.com/tofueu/trade-test/tree/strategy/rank-29-stoch14-ema200)|ETHUSDT / 8h|自訂風險％ 20.000000%|**+253.78%**|212|55.12%|≤82.92%|自訂風險％ 5.750000%／+72.96%／≤39.37%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-29-stoch14-ema200/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-29-stoch14-ema200/strategy.pine)|
+|27|22|[Bollinger20+RSI14_reentry](https://github.com/tofueu/trade-test/tree/strategy/rank-22-bollinger20-rsi14-reentry)|USDJPY=X / 1d|沿用原列設定（未重核）|**+239.96%**|71|44.17%|未確認（不填猜值）|未確認|原值保留；缺匹配原始交易紀錄|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-22-bollinger20-rsi14-reentry/strategy.pine)|
+|28|23|[Bollinger20_2](https://github.com/tofueu/trade-test/tree/strategy/rank-23-bollinger20-2)|BTCUSDT / 1d|沿用原列設定（未重核）|**+204.84%**|72|57.25%|未確認（不填猜值）|未確認|原值保留；保存交易／實驗雜湊不一致|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-23-bollinger20-2/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-23-bollinger20-2/strategy.pine)|
+|29|28|[WEMA20_50+DailyMACD](https://github.com/tofueu/trade-test/tree/strategy/rank-28-wema20-50-dailymacd)|SOLUSDT / 12h|自訂風險％ 14.000000%|**+182.65%**|76|85.08%|≤92.49%|自訂風險％ 5.750000%／+75.02%／≤38.58%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-28-wema20-50-dailymacd/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-28-wema20-50-dailymacd/strategy.pine)|
+|30|30|[EMA200+RSI2_extreme](https://github.com/tofueu/trade-test/tree/strategy/rank-30-ema200-rsi2-extreme)|ETHUSDT / 4h|沿用原列設定（未重核）|**+121.47%**|273|87.66%|未確認（不填猜值）|未確認|原值保留；保存交易／實驗雜湊不一致|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-30-ema200-rsi2-extreme/strategy.pine)|
+|31|31|[BB_Reentry_RSI_ADX25](https://github.com/tofueu/trade-test/tree/strategy/rank-31-bb-reentry-rsi-adx25)|BTCUSDT / 6h|自訂風險％ 20.000000%|**+37.43%**|112|82.71%|≤95.54%|自訂風險％ 6.500000%／+12.16%／≤39.14%|Python 交易重播可核對；TV 未驗證|[🐍 Python](https://github.com/tofueu/trade-test/blob/strategy/rank-31-bb-reentry-rsi-adx25/strategy.py)|[🌲 Pine](https://github.com/tofueu/trade-test/blob/strategy/rank-31-bb-reentry-rsi-adx25/strategy.pine)|
 
----
-*回測為歷史模擬，不代表實盤收益或未來表現。總榜期間為 2021-10-10 至 2026-10-10；最後一年作為 OOS。*
+## 原始排行保存
+
+[更新前首頁與原始 Top 100 完整存檔](docs/original-ranking-before-risk-update-20261203.md)。原始數字沒有刪除或改稱已驗證；新版最高收益以本頁的資金安排欄為準。
+
+## 驗證範圍
+
+24 種策略有可核對的 Python 歷史參考；另 7 種保留原列最高收益。已核對 Pine 連結與選項，不代表 31 份策略都已通過 TV 編譯或回測。
+最高收益選擇已使用整段歷史資料，有選樣偏誤；原研究最後一年為 OOS，但本次選比例看過全段，不能再稱獨立未見樣本。
